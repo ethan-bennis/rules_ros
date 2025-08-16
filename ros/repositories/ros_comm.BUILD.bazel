@@ -371,6 +371,17 @@ py_library(
     ],
 )
 
+# Split from "rospy" target to prevent dependency cycle
+py_library(
+    name = "logger_level_service_caller",
+    srcs = ["clients/rospy/src/rospy/logger_level_service_caller.py"],
+    visibility = ["//visibility:public"],
+    deps = [
+        ":rosnode_lib",
+        "@rules_ros//third_party/ros/rosservice:rosservice_lib",
+    ],
+)
+
 py_library(
     name = "rostopic_lib",
     srcs = glob(["tools/rostopic/src/**/*.py"]),
@@ -416,6 +427,27 @@ py_binary(
     main = _ROSPARAM_APP_PY,
     visibility = ["//visibility:public"],
     deps = [":rosparam_lib"],
+)
+
+_ROSCONSOLE_APP_PY = "rosconsole_app.py"
+
+copy_file(
+    name = "rosconsole_app",
+    src = "clients/rospy/scripts/rosconsole",
+    out = _ROSCONSOLE_APP_PY,
+)
+
+py_binary(
+    name = "rosconsole",
+    srcs = [_ROSCONSOLE_APP_PY],
+    main = _ROSCONSOLE_APP_PY,
+    visibility = ["//visibility:public"],
+    deps = [
+        ":logger_level_service_caller",
+        ":rosgraph_lib",
+        ":rospy",
+        "@ros_comm_msgs//:py_rosgraph_msgs",
+    ],
 )
 
 cc_ros_binary(

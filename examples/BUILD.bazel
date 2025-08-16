@@ -16,6 +16,11 @@ alias(
 )
 
 alias(
+    name = "rosconsole",
+    actual = "@ros_comm//:rosconsole",
+)
+
+alias(
     name = "rosbag_record",
     actual = "@ros_comm//:rosbag_record",
 )
