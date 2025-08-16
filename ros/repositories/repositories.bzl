@@ -4,6 +4,7 @@
 load("@bazel_tools//tools/build_defs/repo:http.bzl", "http_archive")
 load("@bazel_tools//tools/build_defs/repo:utils.bzl", "maybe")
 
+
 def ros_repositories():
     """Imports external/third-party repositories.
     """
@@ -80,14 +81,14 @@ def ros_repositories():
         urls = ["https://github.com/ros/ros_comm_msgs/archive/1.11.3.tar.gz"],
     )
 
-    # Branched off ros_comm 1.15.9. Changes are in branch feature/rules_ros.
+    # Fast-forwarded mvukov's commits to ROS EOL commit from upstream repo
     maybe(
         http_archive,
         name = "ros_comm",
         build_file = "@rules_ros//ros/repositories:ros_comm.BUILD.bazel",
-        sha256 = "65906eab18bdf5832af7b6de8c21e3d87d3fac9732a1219637f5b6f5c948508d",
-        strip_prefix = "ros_comm-30922861f247937001f82094c0934a6b802b6325",
-        urls = ["https://github.com/mvukov/ros_comm/archive/30922861f247937001f82094c0934a6b802b6325.tar.gz"],
+        sha256 = "e71d840bcd60f5d14d01e88b49323e6a6235bafeef2c7ae770964c9a1f9bfd97",
+        strip_prefix = "ros_comm-1.17.4-patch-0.1",
+        urls = ["https://github.com/ethan-bennis/ros_comm/archive/refs/tags/1.17.4-patch-0.1.tar.gz"],
     )
 
     maybe(
